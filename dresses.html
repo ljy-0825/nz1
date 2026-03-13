@@ -1,0 +1,209 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>连衣裙 · 衣间诗</title>
+<!-- 相同字体与图标库 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* 完全相同样式 (可复用，为保持独立全拷贝) */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(145deg, #faf0f5 0%, #f3e3ed 100%);
+      min-height: 100vh; display: flex; flex-direction: column;
+      color: #2e2e2e; position: relative; overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; width: 600px; height: 600px;
+      background: radial-gradient(circle at 30% 30%, rgba(220, 180, 210, 0.5), transparent 70%);
+      top: -200px; left: -200px; border-radius: 50%; z-index: -2;
+      animation: floatGlow 16s infinite alternate ease-in-out;
+    }
+    body::after {
+      content: ''; position: fixed; width: 800px; height: 800px;
+      background: radial-gradient(circle at 70% 80%, rgba(190, 160, 220, 0.4), transparent 70%);
+      bottom: -300px; right: -200px; border-radius: 50%; z-index: -2;
+      animation: floatGlow 20s infinite alternate-reverse ease-in-out;
+    }
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+      100% { transform: translate(60px, 40px) scale(1.2); opacity: 0.8; }
+    }
+    .wrapper { max-width: 1300px; margin: 0 auto; padding: 1.5rem 2rem; width: 100%; flex: 1; display: flex; flex-direction: column; }
+    .brand {
+      font-family: 'Playfair Display', serif; font-weight: 600; font-size: 2.2rem;
+      letter-spacing: 2px; color: #4a3b40; text-shadow: 2px 2px 10px rgba(255,255,255,0.8);
+      margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem;
+    }
+    .brand i {
+      font-size: 2.5rem; background: linear-gradient(135deg, #d4a5b0, #b8a2c6);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 5px 8px rgba(180,130,150,0.3));
+    }
+    .nav-links {
+      display: flex; gap: 2.5rem; margin: 1.8rem 0 2.2rem 0; padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(180,150,160,0.2); flex-wrap: wrap;
+    }
+    .nav-links a, .nav-links span {
+      font-size: 1.2rem; font-weight: 400; color: #5e4b52; cursor: pointer;
+      padding: 0.3rem 0.2rem; position: relative; transition: color 0.3s ease;
+      text-decoration: none; background: none; border: none; font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.5px;
+    }
+    .nav-links i { margin-right: 8px; font-size: 1.1rem; color: #c38b9b; transition: transform 0.2s; }
+    .nav-links a:hover { color: #ac6f82; }
+    .nav-links a:hover i { transform: translateY(-2px); }
+    .nav-links .active {
+      font-weight: 500; color: #a1556b; pointer-events: none;
+    }
+    .nav-links .active::after {
+      content: ''; position: absolute; bottom: -9px; left: 0; width: 100%; height: 3px;
+      background: linear-gradient(90deg, #dfa7b4, #c999b8); border-radius: 2px;
+      animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn { from { width: 0; opacity: 0; } to { width: 100%; opacity: 1; } }
+    .page-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 2rem; padding: 0 1rem; }
+    .page-header h2 {
+      font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 500;
+      background: linear-gradient(to right, #aa7a88, #9c7b96); -webkit-background-clip: text;
+      background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px;
+    }
+    .page-header span {
+      background: rgba(255,255,255,0.6); backdrop-filter: blur(4px); padding: 0.2rem 1rem;
+      border-radius: 40px; font-size: 0.85rem; color: #7f6070; font-weight: 300;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+    .card-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem; padding: 0.5rem 1rem;
+    }
+    .product-card {
+      background: rgba(255,255,255,0.7); backdrop-filter: blur(8px); border-radius: 32px;
+      padding: 1.5rem 1.2rem; box-shadow: 0 18px 35px -10px rgba(150,100,120,0.2), 0 0 0 1px rgba(255,255,255,0.7) inset;
+      transition: all 0.3s cubic-bezier(0.2,0.9,0.3,1.2); display: flex; flex-direction: column;
+      align-items: center; text-align: center; border: 1px solid rgba(255,255,255,0.6);
+      transform: translateY(0); animation: cardGlideIn 0.5s ease backwards;
+    }
+    .product-card:nth-child(1) { animation-delay: 0.05s; }
+    .product-card:nth-child(2) { animation-delay: 0.1s; }
+    .product-card:nth-child(3) { animation-delay: 0.15s; }
+    .product-card:nth-child(4) { animation-delay: 0.2s; }
+    .product-card:nth-child(5) { animation-delay: 0.25s; }
+    .product-card:nth-child(6) { animation-delay: 0.3s; }
+    @keyframes cardGlideIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .product-card:hover {
+      transform: translateY(-10px) scale(1.01);
+      box-shadow: 0 28px 45px -8px rgba(140,90,110,0.3), 0 0 0 2px rgba(255,255,255,0.8) inset;
+      background: rgba(255,255,255,0.85);
+    }
+    .card-icon {
+      width: 120px; height: 120px; background: linear-gradient(135deg, #f8e1e9, #ecd3e6);
+      border-radius: 50% 40% 50% 40% / 40% 50% 40% 50%; display: flex; align-items: center;
+      justify-content: center; margin-bottom: 1.2rem; box-shadow: 0 10px 18px -5px rgba(180,120,140,0.5);
+      transition: border-radius 0.3s, transform 0.4s;
+    }
+    .product-card:hover .card-icon {
+      border-radius: 40% 50% 40% 50% / 50% 40% 50% 40%; transform: rotate(2deg) scale(1.02);
+    }
+    .card-icon i { font-size: 4rem; color: white; filter: drop-shadow(2px 4px 6px rgba(130,70,80,0.3)); transition: transform 0.3s; }
+    .product-card:hover .card-icon i { transform: scale(1.08) rotate(-2deg); }
+    .product-title { font-size: 1.2rem; font-weight: 500; margin: 0.6rem 0 0.2rem; color: #3f3138; }
+    .product-description { font-size: 0.85rem; color: #77616b; margin-bottom: 0.8rem; font-weight: 300; }
+    .product-price { font-size: 1.3rem; font-weight: 400; color: #a35b73; font-family: 'Playfair Display', serif; margin-bottom: 0.8rem; }
+    .like-icon { color: #c99aa8; font-size: 1.1rem; cursor: default; transition: color 0.2s; margin-top: auto; }
+    .product-card:hover .like-icon { color: #e05f7f; text-shadow: 0 0 8px #fbb6c6; }
+    .micro-tag { background: rgba(255,230,240,0.6); border-radius: 30px; padding: 0.2rem 0.9rem; font-size: 0.7rem; color: #976c7c; margin-bottom: 0.6rem; border: 1px solid #ffeef2; }
+    .footer-note { margin-top: 2.5rem; text-align: center; font-size: 0.8rem; color: #bba3ad; letter-spacing: 1px; border-top: 1px dashed rgba(180,140,160,0.3); padding-top: 1.5rem; }
+    @media (max-width: 600px) { .wrapper { padding: 1rem; } .brand { font-size: 1.8rem; } .nav-links { gap: 1.2rem; } .page-header h2 { font-size: 1.6rem; } }
+  </style>
+</head>
+
+<body>
+	 <div class="wrapper">
+    <div class="brand">
+      <i class="fas fa-feather-alt"></i> 
+      <span>Aethel · 衣间诗</span>
+    </div>
+
+    <!-- 导航：当前为连衣裙页 -->
+    <nav class="nav-links">
+      <a href="index.html"><i class="fas fa-vest"></i> 首页精选</a >
+      <a href="#" class="active"><i class="fas fa-dress"></i> 连衣裙</a >
+      <a href="tops.html"><i class="fas fa-tshirt"></i> 浪漫上衣</a >
+    </nav>
+
+    <div class="page-header">
+      <h2>晨露 · 连衣裙志</h2>
+      <span>6 个故事</span>
+    </div>
+
+    <div class="card-grid">
+      <!-- 连衣裙 1 -->
+      <div class="product-card">
+        <div class="card-icon"><i class="fas fa-vest"></i></div>
+        <div class="micro-tag">复古泡泡袖</div>
+        <div class="product-title">茶歇碎花裙</div>
+        <div class="product-description">V领 / 收腰A字</div>
+        <div class="product-price">¥ 590</div>
+        <div class="like-icon"><i class="fas fa-heart"></i> 204</div>
+      </div>
+      <!-- 连衣裙 2 -->
+      <div class="product-card">
+        <div class="card-icon"><i class="fas fa-people-arrows"></i></div>
+        <div class="micro-tag">光泽缎面</div>
+        <div class="product-title">杏色吊带长裙</div>
+        <div class="product-description">及踝 / 背部镂空</div>
+        <div class="product-price">¥ 830</div>
+        <div class="like-icon"><i class="fas fa-heart"></i> 176</div>
+      </div>
+      <!-- 连衣裙 3 -->
+      <div class="product-card">
+        <div class="card-icon"><i class="fas fa-hand-sparkles"></i></div>
+        <div class="micro-tag">立体花饰</div>
+        <div class="product-title">薄纱刺绣连衣裙</div>
+        <div class="product-description">双层裙摆 / 透视</div>
+        <div class="product-price">¥ 1290</div>
+        <div class="like-icon"><i class="fas fa-heart"></i> 89</div>
+      </div>
+      <!-- 连衣裙 4 -->
+      <div class="product-card">
+        <div class="card-icon"><i class="fas fa-dharmachakra"></i></div>
+        <div class="micro-tag">极简针织</div>
+        <div class="product-title">坑条针织连衣裙</div>
+        <div class="product-description">修身 / 罗纹下摆</div>
+        <div class="product-price">¥ 699</div>
+        <div class="like-icon"><i class="fas fa-heart"></i> 133</div>
+      </div>
+      <!-- 连衣裙 5 -->
+      <div class="product-card">
+        <div class="card-icon"><i class="fas fa-fan"></i></div>
+        <div class="micro-tag">度假风情</div>
+        <div class="product-title">露背印花长裙</div>
+        <div class="product-description">深V / 宽大裙摆</div>
+        <div class="product-price">¥ 1120</div>
+        <div class="like-icon"><i class="fas fa-heart"></i> 250</div>
+      </div>
+      <!-- 连衣裙 6 -->
+      <div class="product-card">
+        <div class="card-icon"><i class="fas fa-dress"></i></div>
+        <div class="micro-tag">法式优雅</div>
+        <div class="product-title">丝绒吊带裙</div>
+        <div class="product-description">可调节肩带 / 内衬</div>
+        <div class="product-price">¥ 990</div>
+        <div class="like-icon"><i class="fas fa-heart"></i> 312</div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <i class="fas fa-asterisk"></i> 连衣裙专场 · 每一件都浪漫 <i class="fas fa-asterisk"></i>
+    </div>
+  </div>
+</body>
+</html>
